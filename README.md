@@ -5,258 +5,107 @@
 - [Statera Library Portal](https://statera-library.github.io/)
 <!-- PAI-SG-LINKS:END -->
 
-# Statera Working Group — Physical AI Knowledge Initiative
+# Cloud and Edge Robotics
 
 > **Repository Status: Manuscript Upload in Progress**  
 > The manuscript and technical materials for this repository are currently being prepared and uploaded. Please check back for updates.
 
+## About This Volume
+
+**Cloud and Edge Robotics** examines how computational infrastructure can support robots whose physical actions must remain dependable even as their perception, learning, analytics, and fleet-management demands increase. A modern robot operates within a distributed computing continuum: embedded controllers preserve low-level control and safety responsibilities; onboard and nearby edge resources perform latency-sensitive sensing, state estimation, perception, and local intelligence; on-premise infrastructure hosts shared development, simulation, data, and AI workloads; and cloud platforms provide elastic computing, managed services, cross-site coordination, and lifecycle analytics. The challenge is to define reliable interfaces and boundaries among these layers rather than assuming that all computing should move to the cloud. This volume's twelve manuscripts explore cloud service models, edge and hybrid architectures, AWS and Azure services, on-premise AI, GPU clusters, fleet cloud systems, OTA updates, serverless processing, private networks, and representative deployments.
+
+**Chapter 01 — Cloud Computing Fundamentals** introduces cloud-service models and their different engineering responsibilities. Infrastructure as a Service provides configurable compute, networking, and storage resources; Platform as a Service offers managed deployment and runtime capabilities; Software as a Service provides application-level functions; and Robotics as a Service relates those service ideas to operational robot offerings. The source discusses how robotic teams can deploy fleet backends, simulation environments, map-processing services, data pipelines, and AI experimentation without operating every physical server. It also identifies the responsibilities retained by application teams, including access control, system monitoring, data handling, release management, capacity, and availability. Cloud elasticity is useful for intermittent computation and aggregate fleet analytics, but does not make the physical robot independent of power, wireless coverage, or local control requirements. Architecture reviews should quantify service-level requirements and cost alongside security and failure recovery.
+
+**Chapter 02 — Edge Computing** explains why computation is placed close to sensors, machines, and operators. The manuscript distinguishes device edge, nearby edge servers, intermediate fog infrastructure, and centralized cloud services. Robot-local execution can support localization, obstacle avoidance, motor coordination, sensor processing, and emergency reactions without round trips through distant networks. A facility-level edge server may share GPU inference, mapping, or orchestration services among several robots when its network and service dependencies are understood. Architecture choices must account for compute capability, onboard energy and cooling budgets, input data rates, network latency and jitter, deployment location, and robustness to disconnection. Edge processing can filter or summarize high-volume camera and LiDAR recordings prior to transfer, but workloads should be assigned based on measured performance and safety boundaries instead of the marketing labels attached to a hardware platform.
+
+**Chapter 03 — Hybrid Cloud-Edge Architecture** develops workload placement across robot controllers, local edge systems, on-premise resources, and remote cloud infrastructure. Latency, bandwidth, data privacy, availability, operating cost, and computation intensity form the main decision variables. Time-critical control loops and protective motion responses should remain within appropriate local execution layers, whereas historical analytics, scalable training, long-term storage, and cross-site reporting can be scheduled remotely. Hybrid designs need clear data ownership, service discovery, versioned APIs, authorization, buffering, synchronization, and state reconciliation. Sensor streams may be selected, compressed, or converted to derived events at the edge to avoid unnecessary transmission. The manuscript emphasizes that disconnection is a normal operating condition to be designed for, so robot behavior during cloud failure should be explicit and validated. Reliability cannot be inferred merely from duplicating services in different locations.
+
+**Chapter 04 — AWS Robotics** surveys AWS services as components of a larger robotics platform rather than treating one cloud offering as a complete robot solution. The source manuscript introduces AWS IoT, Amazon S3, Amazon EC2, and AWS RoboMaker in the context of connectivity, storage, processing, and robotics development. It explains how robot-side gateways can publish telemetry and events, how cloud storage can preserve selected operational data, and how elastic compute can support simulation, backend services, or engineering workloads. Local functions still govern motion and immediate safety while managed cloud services support fleet visibility, configuration, analytics, and longer-term processing. Practical integration requires authenticated device identities, restricted authorization, compatible message contracts, deployment policies, observability, and cost controls. Cloud product names and commercial availability should be checked against current provider documentation before implementation; the chapter is a technical manuscript and does not assert that every named product remains offered or unchanged.
+
+**Chapter 05 — Azure Robotics** examines a comparable cloud and edge portfolio through Azure IoT services, device provisioning, edge execution, data services, digital twins, AI infrastructure, and managed application deployment. The manuscript discusses Azure IoT Hub as a device communication service and the Device Provisioning Service as a mechanism for scalable onboarding and identity assignment. An architecture may combine robot-local control, gateway and edge processing, and cloud-side fleet management without exposing motor-control timing to remote connectivity. Digital-twin and analytics services can help maintain shared operational context, but must distinguish live observations, derived estimates, authoritative configuration, and historical records. Credential lifecycle, network segmentation, resource access, rollout management, monitoring, and data retention are engineering requirements rather than optional administrative tasks. As with other vendor services, actual service availability, lifecycle status, support windows, and interfaces require verification before a production design is finalized.
+
+**Chapter 06 — On-Premise AI** explores private computing and data infrastructure deployed within an organization's facility or dedicated environment. The source emphasizes privacy, latency, cost, and workload-driven capacity planning, particularly where robot data include factory layouts, operational video, motion trajectories, engineering designs, or proprietary control knowledge. Shared on-premise systems can host simulation environments, multimodal dataset preprocessing, model training, inference validation, digital twins, integration tests, and secure collaboration. The correct balance of CPUs, GPUs, memory, high-speed storage, networking, power distribution, and cooling depends on measured workload profiles and data movement. Governance should cover identity, permissions, data classification, backup, patching, resource allocation, and auditability. An on-premise deployment can reduce some external data-transfer dependencies, but still has hardware failure risks and operational responsibilities that need explicit monitoring and recovery procedures.
+
+**Chapter 07 — GPU Clusters** describes compute infrastructure assembled from accelerator-equipped nodes, high-bandwidth storage, network interconnects, and scheduling resources. Robotic AI workloads include multimodal model training, reinforcement learning, large-scale simulation, perception training, experiment orchestration, and parallel evaluation. The source explains how performance depends on GPU placement and topology: intra-node transfers, PCIe links, GPU interconnects, and inter-node communication have different costs and scaling characteristics. Cluster networks may separate administration, storage, and distributed computation traffic; bandwidth, latency, and topology matter when synchronizing training or exchanging simulation results. The chapter considers workload scheduling, resource quotas, memory budgets, storage throughput, utilization metrics, and repeatable experiment environments. Acquiring additional GPUs does not automatically improve every workload: algorithms, datasets, synchronization overhead, model partitioning, and software configuration determine achievable acceleration.
+
+**Chapter 08 — Fleet Cloud** examines a backend architecture for registering, monitoring, coordinating, and maintaining groups of autonomous robots across one or more sites. The source separates local physical execution from central fleet responsibilities such as robot identity, telemetry ingestion, mission assignment, operational history, remote diagnostics, policies, and cross-site analysis. A fleet platform needs stable robot and mission identifiers, message and API contracts, persistent state, event handling, access controls, and reliable transitions between connected and disconnected operation. Scalable services should handle many simultaneous robots without assuming a permanently dedicated server process for every machine. Fleet-wide coordination does not supersede the robot's responsibility for local collision avoidance, controlled motion, and safety response. The chapter links availability, observability, multitenancy, data governance, capacity planning, and maintenance workflows to the concrete operational demands of warehouses, production sites, hospitals, and other robot deployments.
+
+**Chapter 09 — OTA Architecture** explains how distributed updates are controlled across software, firmware, operating-system components, configuration, containers, and deployed AI models. The manuscript distinguishes a server-side control plane—tracking package versions, target compatibility, release metadata, signatures, deployment rules, and reporting—from the robot-side execution plane, which retrieves updates, verifies authenticity, installs them, validates operation, and reports results. Because software changes may influence navigation, perception, motion interfaces, and other physical behavior, rollouts must respect robot operating modes, availability windows, battery state, network reliability, and hardware compatibility. Staged deployment, release approvals, health checks, rollback, and interrupted-download recovery help reduce operational risk. Secure update systems also require identity management, artifact integrity, protection against unauthorized downgrade, and traceable maintenance records. An update's successful transfer is not proof that post-update robot behavior has been verified.
+
+**Chapter 10 — Serverless for Robotics** introduces Function as a Service and Backend as a Service as ways to execute intermittent or event-driven cloud-side logic without directly managing server instances. A fleet event such as mission completion, abnormal telemetry, fault reporting, or diagnostic-file arrival can trigger validation, database updates, notifications, or data transformations. This is complementary to continuously running fleet services and robot-local controllers. Serverless architectures must consider startup delays, execution limits, idempotency, message ordering, retry behavior, failure handling, permissions, and total cost under sustained traffic. Functions are well suited to many asynchronous workflows but cannot be presumed suitable for deterministic motor control, emergency stopping, or other timing-critical physical functions. A production design should define which events are durable, which actions can be repeated safely, and how backend consistency is restored following partial failures or service interruption.
+
+**Chapter 11 — 5G and Private Network** examines how managed wireless infrastructure affects the deployment and connectivity of mobile robots. The manuscript begins with 5G New Radio, radio access nodes, core-network components, and Non-Standalone versus Standalone modes, then considers bandwidth, mobility, latency, quality of service, and private industrial networks. For mobile platforms operating over large or complex sites, network coverage, handover behavior, interference, device provisioning, traffic separation, and operational monitoring must be engineered explicitly. Applications may carry telemetry, remote supervision, video, maps, and selected coordination traffic over wireless infrastructure, while time-critical safety actions retain appropriate local behavior. Claims about ultra-low latency should be evaluated end to end, including device modems, radio scheduling, backhaul, edge service location, software stacks, and real site conditions. A private network can improve organizational control but does not remove congestion, outages, or cybersecurity obligations.
+
+**Chapter 12 — Cloud Case Studies** synthesizes practical deployment patterns, beginning with an indoor AMR example using AWS IoT Core and AWS IoT Greengrass. The manuscript describes robot-side sensing, navigation, control, and protective behavior continuing locally, while cloud connectivity carries fleet telemetry, configuration, status, and operational information. Greengrass provides an edge software runtime that can host components and locally process selected messages, reducing dependence on continuous cloud connectivity. Other case-study perspectives can compare on-premise training, distributed GPU infrastructure, fleet coordination, OTA operations, and connectivity architectures in terms of the requirements introduced earlier. Engineering case studies should record the service boundaries, trust assumptions, interfaces, network behavior, deployment versions, measured performance, and failure scenarios actually examined. A reference design is not equivalent to a validated customer deployment or a verified service-level guarantee.
+
+Across these chapters, cloud and edge robotics is presented as a coordinated architecture of **physical execution, local intelligence, shared engineering infrastructure, and distributed service management**. Design reviews should make task criticality, end-to-end latency, bandwidth, data classification, geographic scope, lifecycle ownership, availability, and cost explicit for each software function. Critical robot behavior cannot depend on an internet service whose timing and reachability are not controlled. Likewise, a large GPU cluster does not resolve inconsistent datasets, a fleet cloud cannot guarantee local collision safety, and a reliable OTA transport does not prove a newly installed controller is safe. The volume therefore encourages measurable allocation criteria, versioned technical interfaces, representative stress testing, controlled deployments, and documented recovery behavior.
+
+Within the **Statera Library** and **Physical AI Spider Grid (PAI-SG)**, this volume connects **Edge AI** for robot-local execution, **On-Premise AI** for engineering-scale simulation, validation, and collective computation, and **Cloud AI** for shared foundation infrastructure, lifecycle knowledge, and cross-site services. This layering enables robot intelligence to evolve without dissolving the engineering boundaries needed for dependable physical operation. Shared data and models require provenance, access control, synchronization, and compatible interfaces, while safety-related control remains subject to the applicable product-level design and verification process. These chapters provide an engineering roadmap drawn from the manuscript sources; they do not claim that any specific platform or provider deployment has achieved certified safety, measured network guarantees, or commercial production readiness.
+
+---
+
+## Chapter Directory
+
+- [Chapter 01 — Cloud Computing Fundamentals](Chapter_01_Cloud_Computing_Fundamentals/)
+- [Chapter 02 — Edge Computing](Chapter_02_Edge_Computing/)
+- [Chapter 03 — Hybrid Cloud-Edge Architecture](Chapter_03_Hybrid_Cloud_Edge_Architecture/)
+- [Chapter 04 — AWS Robotics](Chapter_04_AWS_Robotics/)
+- [Chapter 05 — Azure Robotics](Chapter_05_Azure_Robotics/)
+- [Chapter 06 — On-Premise AI](Chapter_06_On_Premise_AI/)
+- [Chapter 07 — GPU Clusters](Chapter_07_GPU_Clusters/)
+- [Chapter 08 — Fleet Cloud](Chapter_08_Fleet_Cloud/)
+- [Chapter 09 — OTA Architecture](Chapter_09_OTA_Architecture/)
+- [Chapter 10 — Serverless for Robotics](Chapter_10_Serverless_for_Robotics/)
+- [Chapter 11 — 5G and Private Network](Chapter_11_5G_and_Private_Network/)
+- [Chapter 12 — Cloud Case Studies](Chapter_12_Cloud_Case_Studies/)
+
+---
+
+# Statera Working Group — Physical AI Knowledge Initiative
 
 ## About This Working Group
 
-The Statera Working Group is an open technical knowledge initiative dedicated to building a systematic body of knowledge around **Physical AI, autonomous robotics, embodied intelligence, robot software, AI infrastructure, and intelligent mobility systems**.
-
-The repositories maintained under this organization are primarily structured as technical manuscripts, reference architectures, engineering studies, and conceptual books intended to explore the technologies required for the next generation of Physical AI systems.
-
-This initiative is led by **Richard Minsoo Go, Head of AI at Hills Robotics**, with a particular focus on connecting artificial intelligence research with deployable physical systems.
-
-Our objective extends beyond conventional robotics. We are exploring architectures in which robots become intelligent physical agents connected through Edge AI, On-Premise AI, foundation models, world models, simulation environments, data infrastructure, fleet intelligence, and enterprise systems.
+The **Statera Working Group** is an open technical knowledge initiative dedicated to building a systematic technical knowledge base around **Physical AI, autonomous robotics, embodied intelligence, robot software, cloud and edge AI infrastructure, and intelligent mobility systems**. Its repositories contain technical manuscripts, reference architectures, and engineering studies that connect foundational concepts with practical development. The initiative is coordinated by **Richard Minsoo Go** and encourages reproducible research and interdisciplinary collaboration.
 
 ---
 
-## Hills Robotics
-
-**Hills Robotics** is a robotics technology company based in the Pangyo technology ecosystem in South Korea.
-
-The company originated from autonomous indoor mobile robotics and has developed technologies for autonomous navigation, intelligent mobile robots, robot management systems, and multi-robot operation.
-
-Our current technology roadmap extends significantly beyond conventional indoor AMRs.
-
-We are developing **high-performance autonomous robotic platforms capable of operating in outdoor and complex real-world environments**, where perception, localization, planning, control, multi-sensor fusion, real-time AI inference, safety, and fleet intelligence must operate as an integrated system.
-
-Hills Robotics is a startup with a compact engineering organization. Rather than attempting to compete through manufacturing scale alone, our strategy is to build highly integrated Physical AI architectures capable of connecting robotics, artificial intelligence, data infrastructure, and real-world business operations.
-
-Official Website:
-
-https://hillslogis.com/
-
----
-
-## Physical AI Spider Grid (PASG)
+## Physical AI Spider Grid (PAI-SG)
 
 ![Physical AI Spider Grid](assets/Spider_Grid.png)
 
-The **Physical AI Spider Grid (PASG)** represents our architectural vision for connecting autonomous machines, Edge AI, On-Premise AI, Cloud AI, mobility platforms, and enterprise intelligence into a unified Physical AI ecosystem.
-
-The architecture is designed around three major intelligence layers.
-
-**Edge AI** provides real-time intelligence directly on autonomous machines. Perception, sensor fusion, localization, mapping, planning, control, safety, and real-time inference are executed as close as possible to the physical system.
-
-**On-Premise AI** provides collective intelligence across robots and operational environments. High-performance GPU computing, data lakes, digital twins, simulation, training, fleet orchestration, robot management systems, and enterprise integration can be consolidated into what we describe as an **Intelligence Cabinet**.
-
-**Cloud AI** extends the architecture toward foundation models, global learning, cross-domain knowledge, large-scale model development, and distributed intelligence.
-
-The objective is not merely to build another generation of mobile robots.
-
-We intend to push **Edge AI and On-Premise AI toward the practical frontier of contemporary artificial intelligence**, while maintaining the deterministic control, reliability, safety, latency, and operational constraints required by real physical systems.
-
-Physical AI becomes substantially more valuable when intelligence is connected to actual business problems. Therefore, PASG is designed to connect autonomous machines with operational workflows, enterprise systems, data infrastructure, fleet management, simulation, optimization, and business decision processes.
-
-The result is an architecture in which AI does not simply analyze the physical world. It can **perceive, understand, decide, coordinate, act, learn, and continuously improve within it.**
-
----
-
-## Beyond Conventional Mobile Robots
-
-The robotic systems currently under development at Hills Robotics should not be understood simply as conventional mobility robots.
-
-Our direction includes **high-performance autonomous outdoor robotic platforms** designed for demanding real-world missions and environments.
-
-These systems combine high-performance onboard computing, multi-modal sensing, autonomous navigation, real-time perception, localization, planning, safety systems, and Edge AI. At the infrastructure level, they can be connected to an Intelligence Cabinet providing On-Premise AI, GPU computing, fleet intelligence, data management, digital twins, simulation, training, and operational orchestration.
-
-This creates a distributed intelligence architecture spanning:
-
-**Physical Robot → Edge AI → Physical AI Spider Grid → Intelligence Cabinet / On-Premise AI → Cloud AI → Enterprise & Business Systems**
-
-Some next-generation outdoor autonomous platforms and related technologies are not yet presented on the current Hills Robotics public website.
-
-For information regarding these systems, please contact us directly.
+The **Physical AI Spider Grid (PAI-SG)** connects **Edge AI**, **On-Premise AI**, and **Cloud AI** with physical robotic systems. The Edge layer supports local perception, control, inference, and time-sensitive robotic execution; On-Premise infrastructure supports shared computation, simulation, AI training, evaluation, and operational analytics; Cloud infrastructure supports controlled knowledge sharing and lifecycle intelligence. Cloud and edge interfaces, provenance, and governance provide continuity between these layers without replacing essential local safety and control responsibilities.
 
 ---
 
 ## Global Collaboration
 
-Hills Robotics is currently participating in multiple projects in Korea and internationally.
-
-We are actively interested in building relationships with organizations that can complement our technology with **global sales networks, distribution channels, system integration capabilities, manufacturing ecosystems, AI infrastructure, robotics technologies, research capabilities, or strategic investment.**
-
-Several technology and business collaborations are already underway. Some partners, projects, system architectures, and commercial programs cannot be publicly disclosed because they are subject to confidentiality and business agreements.
-
-We believe that the emerging Physical AI ecosystem cannot be built by a single company.
-
-It requires a global network connecting robotics companies, AI researchers, semiconductor and computing companies, sensor manufacturers, software developers, universities, system integrators, industrial customers, investors, and global distribution partners.
-
-We have now begun our serious exploration of the **Physical AI frontier**, and we welcome connections with people and organizations who want to build this ecosystem together.
+The Statera Working Group welcomes robotics engineers, cloud and edge architects, researchers, AI practitioners, universities, and industry organizations interested in practical Physical AI, hybrid robot infrastructure, reproducible experimentation, and technical knowledge exchange.
 
 ---
 
 ## Research, Contribution, and Donation
 
-The repositories of the Statera Working Group are intended to contribute to the broader technical discussion around Physical AI.
-
-Researchers, engineers, developers, companies, universities, and independent contributors interested in these subjects are welcome to connect with us.
-
-If you would like to collaborate on Physical AI or autonomous robotics, participate in research or technology development, discuss international business cooperation, propose technology or platform integration, contribute technical knowledge, or support this GitHub knowledge initiative through sponsorship or donation, please contact us.
+This repository supports education, research, and engineering collaboration. Technical contributions, research partnerships, sponsorship, and donations supporting the initiative are welcome. Contributors should respect applicable confidentiality, intellectual-property, and data-governance requirements.
 
 ---
 
 ## Contact
 
 **Richard Minsoo Go**  
-Head of AI, Hills Robotics  
 Statera Working Group
 
 **Personal / Research Contact:**  
-gominsoo888@gmail.com
+[gominsoo888@gmail.com](mailto:gominsoo888@gmail.com)
 
-**Hills Robotics / Business Contact:**  
-minsoo.go@hillslogis.com
+**Professional / Business Contact (Hills Robotics):**  
+[minsoo.go@hillslogis.com](mailto:minsoo.go@hillslogis.com)
 
-**Hills Robotics:**  
-https://hillslogis.com/
-
-For inquiries regarding **next-generation outdoor autonomous robotic platforms, Physical AI Spider Grid, Intelligence Cabinet, Edge AI, or On-Premise AI architectures** that are not yet publicly presented on the company website, please contact us directly.
+**LinkedIn:**  
+[Richard Minsoo Go](https://www.linkedin.com/in/ACoAAE9zpOEBysVwMVitPiTSBZFTYakIHHJ9yEo)
 
 ---
 
-**Physical AI Spider Grid (PASG)**  
-*Connecting Physical Intelligence — From Edge to Collective Intelligence — For a Smarter Real World*
-
-**Many Robots · One Intelligence · A Smarter Tomorrow**
-
----
-
-# Statera Working Group — Physical AI 지식 프로젝트
-
-> **저장소 상태: 원고 업로드 진행 중**  
-> 현재 이 저장소의 원고 및 기술 자료를 준비하여 업로드하고 있습니다. 순차적으로 업데이트될 예정입니다.
-
-
-## 워킹 그룹 소개
-
-Statera Working Group은 **피지컬 AI(Physical AI), 자율주행 로보틱스(Autonomous Robotics), 체화 지능(Embodied Intelligence), 로봇 소프트웨어(Robot Software), AI 인프라(AI Infrastructure), 지능형 모빌리티(Intelligent Mobility)**에 관한 체계적인 기술 지식 체계를 구축하기 위한 오픈 기술 지식 프로젝트입니다.
-
-이 GitHub Organization의 저장소들은 차세대 Physical AI 시스템에 필요한 기술을 연구하고 정리하기 위한 기술 원고, 참조 아키텍처(Reference Architecture), 엔지니어링 연구 및 개념서 형태로 구성되고 있습니다.
-
-이 프로젝트는 **Hills Robotics의 Head of AI인 Richard Minsoo Go**가 주도하고 있으며, 인공지능 연구를 실제 물리 시스템에 적용 가능한 기술 구조로 연결하는 것을 중요한 목표로 하고 있습니다.
-
-우리가 연구하는 대상은 기존 로봇 기술에 한정되지 않습니다. 로봇이 엣지 AI(Edge AI), 온프레미스 AI(On-Premise AI), 파운데이션 모델(Foundation Model), 월드 모델(World Model), 시뮬레이션(Simulation), 데이터 인프라(Data Infrastructure), 플릿 인텔리전스(Fleet Intelligence), 기업 시스템(Enterprise System)과 연결된 지능형 물리 에이전트(Intelligent Physical Agent)로 발전하는 구조를 연구하고 있습니다.
-
----
-
-## Hills Robotics
-
-**Hills Robotics**는 대한민국 판교 기술 생태계를 기반으로 활동하는 로보틱스 기술 기업입니다.
-
-회사는 실내 자율주행 모바일 로봇(Autonomous Indoor Mobile Robot)을 기반으로 성장했으며, 자율주행(Autonomous Navigation), 지능형 이동 로봇(Intelligent Mobile Robot), 로봇 관리 시스템(Robot Management System), 다중 로봇 운영(Multi-Robot Operation) 기술을 개발해 왔습니다.
-
-현재 Hills Robotics의 기술 로드맵은 기존 실내 AMR의 범위를 크게 넘어가고 있습니다.
-
-우리는 실외 및 복잡한 실제 환경에서 운용할 수 있는 **고성능 자율주행 로봇 플랫폼(High-Performance Autonomous Robotic Platform)**을 개발하고 있습니다. 이러한 시스템에서는 인지(Perception), 위치추정(Localization), 경로계획(Planning), 제어(Control), 다중 센서 융합(Multi-Sensor Fusion), 실시간 AI 추론(Real-Time AI Inference), 안전(Safety), 플릿 인텔리전스(Fleet Intelligence)가 하나의 통합 시스템으로 동작해야 합니다.
-
-Hills Robotics는 소규모 엔지니어링 조직을 가진 스타트업입니다. 단순한 제조 규모의 경쟁보다는 로보틱스, 인공지능, 데이터 인프라와 실제 비즈니스 운영을 연결하는 고도화된 Physical AI 아키텍처 구축을 중요한 전략으로 추진하고 있습니다.
-
-회사 홈페이지:
-
-https://hillslogis.com/
-
----
-
-## Physical AI Spider Grid (PASG)
-
-![Physical AI Spider Grid](assets/Spider_Grid.png)
-
-**Physical AI Spider Grid(PASG)**는 자율주행 로봇, Edge AI, On-Premise AI, Cloud AI, 모빌리티 플랫폼과 기업 인텔리전스(Enterprise Intelligence)를 하나의 Physical AI 생태계로 연결하기 위한 우리의 아키텍처 비전입니다.
-
-Edge AI에서는 로봇에 직접 탑재된 컴퓨팅 시스템을 기반으로 인지, 센서 융합, 위치추정, 매핑, 경로계획, 제어, 안전 및 실시간 AI 추론을 수행합니다.
-
-On-Premise AI는 여러 로봇과 운영 환경을 연결하는 집단 지능(Collective Intelligence)을 담당합니다. 고성능 GPU 컴퓨팅, 데이터 레이크(Data Lake), 디지털 트윈(Digital Twin), 시뮬레이션, 학습(Training), 플릿 오케스트레이션(Fleet Orchestration), RMS 및 기업 시스템 연동 기능을 우리가 **Intelligence Cabinet**이라고 부르는 구조에 통합할 수 있습니다.
-
-Cloud AI는 이를 파운데이션 모델(Foundation Model), 글로벌 학습(Global Learning), 도메인 간 지식(Cross-Domain Knowledge), 대규모 모델 개발 및 분산 지능(Distributed Intelligence)의 영역으로 확장합니다.
-
-우리의 목표는 단순히 새로운 이동 로봇을 만드는 것이 아닙니다.
-
-우리는 실제 물리 시스템이 요구하는 결정론적 제어(Deterministic Control), 신뢰성(Reliability), 안전(Safety), 지연시간(Latency) 및 운영 제약을 충족하면서 **Edge AI와 On-Premise AI를 현대 인공지능 기술의 실용적 최전선까지 발전시키는 것**을 목표로 합니다.
-
-또한 Physical AI는 실제 비즈니스 문제와 연결될 때 더 큰 가치를 만들 수 있습니다. PASG는 자율 시스템을 운영 워크플로(Operational Workflow), 기업 시스템, 데이터 인프라, 플릿 관리, 시뮬레이션, 최적화 및 비즈니스 의사결정 과정과 연결하도록 설계되고 있습니다.
-
-궁극적으로 AI가 물리 세계를 단순히 분석하는 것을 넘어 **인지하고(Perceive), 이해하고(Understand), 판단하고(Decide), 협업하고(Coordinate), 행동하고(Act), 학습하며(Learn), 지속적으로 개선하는(Continuously Improve)** 구조를 만드는 것이 목표입니다.
-
----
-
-## 기존 모바일 로봇을 넘어
-
-현재 Hills Robotics가 개발하고 있는 로봇 시스템은 일반적인 이동형 로봇만으로 이해해서는 안 됩니다.
-
-우리의 개발 방향에는 실제 환경의 고난도 임무를 수행하기 위한 **고성능 실외 자율주행 로봇 플랫폼(High-Performance Outdoor Autonomous Robotic Platform)**이 포함되어 있습니다.
-
-이러한 시스템은 고성능 온보드 컴퓨팅(Onboard Computing), 다중 센서(Multi-Modal Sensing), 자율주행, 실시간 인지, 위치추정, 경로계획, 안전 시스템 및 Edge AI를 통합합니다. 인프라 계층에서는 Intelligence Cabinet을 통해 On-Premise AI, GPU 컴퓨팅, 플릿 인텔리전스, 데이터 관리, 디지털 트윈, 시뮬레이션, 학습 및 운영 오케스트레이션과 연결될 수 있습니다.
-
-전체 구조는 다음과 같은 분산 지능(Distributed Intelligence) 아키텍처로 발전합니다.
-
-**Physical Robot → Edge AI → Physical AI Spider Grid → Intelligence Cabinet / On-Premise AI → Cloud AI → Enterprise & Business Systems**
-
-현재 Hills Robotics 공식 홈페이지에는 이러한 차세대 실외 자율주행 플랫폼 및 일부 관련 기술이 아직 공개되어 있지 않습니다.
-
-관련 시스템에 대한 자세한 내용은 별도로 문의해 주시기 바랍니다.
-
----
-
-## 글로벌 협업
-
-Hills Robotics는 현재 한국뿐만 아니라 여러 글로벌 프로젝트를 진행하고 있습니다.
-
-특히 **글로벌 판매망(Global Sales Network), 유통 채널(Distribution Channel), 시스템 통합(System Integration), 제조 생태계(Manufacturing Ecosystem), AI 인프라, 로보틱스 기술, 연구 역량 또는 전략적 투자 역량**을 통해 상호 보완할 수 있는 글로벌 파트너와의 협력을 적극적으로 모색하고 있습니다.
-
-현재도 여러 기술 및 비즈니스 협력이 진행되고 있습니다. 다만 일부 파트너, 프로젝트, 시스템 아키텍처 및 상업 프로그램은 기밀유지 및 비즈니스 계약에 따라 공개할 수 없습니다.
-
-Physical AI 생태계는 한 회사만으로 구축할 수 없다고 생각합니다.
-
-로봇 기업, AI 연구자, 반도체 및 컴퓨팅 기업, 센서 제조사, 소프트웨어 개발자, 대학, 시스템 통합 기업, 산업 고객, 투자자 및 글로벌 유통 파트너가 연결되는 국제적인 네트워크가 필요합니다.
-
-우리는 이제 본격적으로 **Physical AI의 새로운 영역을 개척하기 시작했으며**, 이 생태계를 함께 만들어 갈 세계 각국의 기업과 전문가들의 연결을 환영합니다.
-
----
-
-## 연구·기여·후원
-
-Statera Working Group의 저장소들은 Physical AI에 관한 기술적 논의를 확장하고 지식을 축적하는 것을 목적으로 합니다.
-
-관련 분야의 연구자, 엔지니어, 개발자, 기업, 대학 및 독립 기여자의 참여와 교류를 환영합니다.
-
-Physical AI 및 자율주행 로보틱스 공동개발, 연구 협력, 글로벌 사업 협력, 기술 및 플랫폼 통합, GitHub 기술자료 기여 또는 본 GitHub 지식 프로젝트에 대한 후원 및 Donation에 관심이 있다면 연락해 주시기 바랍니다.
-
----
-
-## Contact
-
-**Richard Minsoo Go**  
-Head of AI, Hills Robotics  
-Statera Working Group
-
-**개인 / 연구 연락처:**  
-gominsoo888@gmail.com
-
-**Hills Robotics / 비즈니스 연락처:**  
-minsoo.go@hillslogis.com
-
-**Hills Robotics:**  
-https://hillslogis.com/
-
-현재 회사 홈페이지에 공개되지 않은 **차세대 실외 자율주행 로봇 플랫폼, Physical AI Spider Grid, Intelligence Cabinet, Edge AI 및 On-Premise AI 아키텍처**와 관련한 문의는 별도로 연락해 주시기 바랍니다.
-
----
-
-**Physical AI Spider Grid (PASG)**  
+**Physical AI Spider Grid (PAI-SG)**  
 *Connecting Physical Intelligence — From Edge to Collective Intelligence — For a Smarter Real World*
 
 **Many Robots · One Intelligence · A Smarter Tomorrow**
